@@ -19,7 +19,8 @@ for (const [name, format] of [
 ]) {
   await build({
     ...common,
-    platform: 'node',
+    // yaml's browser export uses native ESM and works in Node without a require shim.
+    platform: format === 'esm' ? 'browser' : 'node',
     format,
     entryPoints: ['src/' + name + '.mjs'],
     banner: { js: (name === 'cli' ? '#!/usr/bin/env node\n' : '') + banner },

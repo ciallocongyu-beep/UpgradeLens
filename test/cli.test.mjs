@@ -2,6 +2,21 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 
+test('standalone ES module imports in a fresh process and parses YAML', () => {
+  const source = [
+    "import { plan } from './dist/index.mjs'",
+    "const p=plan({project:'immich',from:'2.6.3',to:'3.0.0',config:'services: {db: {image: tensorchord/pgvecto-rs}}'})",
+    "console.log(p.items.some(x=>x.id==='legacy-vector'))",
+  ].join('\n')
+  const run = spawnSync(process.execPath, ['--input-type=module', '-e', source], { encoding: 'utf8' })
+  assert.equal(
+    run.status,
+    0,
+    run.stderr.split('\n').find((s) => s.startsWith('Error:')),
+  )
+  assert.equal(run.stdout.trim(), 'true')
+})
+
 const exec = (args, opts = {}) =>
   spawnSync(process.execPath, ['dist/cli.cjs', ...args], { encoding: 'utf8', ...opts })
 test('standalone CLI documents usage, lists projects, and exports JSON', () => {
