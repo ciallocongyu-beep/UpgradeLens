@@ -1,0 +1,25 @@
+name: Missing or outdated upgrade rule
+description: Suggest a project, migration condition or supported patch.
+title: "[guide] "
+labels: [documentation]
+body:
+  - type: input
+    id: project
+    attributes:
+      label: Project and deployment type
+      placeholder: Nextcloud Server, manual installation
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Current and target versions
+    validations:
+      required: true
+  - type: textarea
+    id: rule
+    attributes:
+      label: Expected step and who it affects
+      description: Include a public upstream URL. Never paste private configurations, logs or access tokens.
+    validations:
+      required: true

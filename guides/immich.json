@@ -1,0 +1,250 @@
+{
+  "id": "immich",
+  "name": "Immich",
+  "reviewed": "2026-12-30",
+  "series": {
+    "1": 143,
+    "2": 6,
+    "3": 4,
+    "4": 0
+  },
+  "versions": [
+    "1.131.0",
+    "1.132.3",
+    "1.133.0",
+    "1.136.0",
+    "1.137.0",
+    "1.143.1",
+    "2.0.0",
+    "2.6.3",
+    "3.0.0",
+    "3.4.1",
+    "3.4.3",
+    "4.0.0",
+    "4.0.1"
+  ],
+  "sample": [
+    "1.131.0",
+    "1.137.0"
+  ],
+  "links": {
+    "guide": "https://docs.immich.app/install/upgrading/",
+    "releases": "https://github.com/immich-app/immich/releases",
+    "backup": "https://docs.immich.app/administration/backup-and-restore/",
+    "bridge": "https://docs.immich.app/errors/#typeorm-upgrade",
+    "media": "https://github.com/immich-app/immich/discussions/20481",
+    "mediaCheck": "https://docs.immich.app/errors/#inconsistent-media-location",
+    "mobile": "https://github.com/immich-app/immich/discussions/18429",
+    "v3": "https://immich.app/blog/v3-migration",
+    "v4": "https://immich.app/blog/v4-migration"
+  },
+  "stops": [
+    {
+      "version": "1.132.3",
+      "link": "bridge",
+      "cross": "1.137.0",
+      "before": "1.132.0"
+    }
+  ],
+  "rules": [
+    {
+      "id": "backup",
+      "type": "required",
+      "link": "backup",
+      "title": [
+        "Back up the database and media",
+        "备份数据库和媒体文件"
+      ],
+      "detail": [
+        "Keep a database dump and a separate copy of your photos and videos. Check that both can be restored before proceeding.",
+        "保留数据库转储文件，另存照片和视频副本。继续前确认两份备份均可恢复。"
+      ]
+    },
+    {
+      "id": "avoid-136",
+      "type": "blocker",
+      "link": "bridge",
+      "before": "1.132.0",
+      "target": "1.136.0",
+      "title": [
+        "Choose another target for this installation",
+        "请为当前安装选择其他目标版本"
+      ],
+      "detail": [
+        "Immich warns that v1.136.0 can fail on older installations. Review the recommended v1.132.3 bridge before choosing a new target.",
+        "Immich 提醒，部分旧版本升到 v1.136.0 会失败。请先查看官方推荐的 v1.132.3 中转方案，再调整目标版本。"
+      ]
+    },
+    {
+      "id": "typeorm",
+      "type": "required",
+      "link": "bridge",
+      "before": "1.132.0",
+      "cross": "1.137.0",
+      "title": [
+        "Start Immich on v1.132.3 first",
+        "先升级到 v1.132.3 并成功启动"
+      ],
+      "detail": [
+        "Let the database migration finish before continuing to v1.137.0 or later. The maintainers recommend v1.132.3 for this step.",
+        "等数据库迁移完成，再升级到 v1.137.0 或更高版本。官方推荐使用 v1.132.3 完成这一步。"
+      ]
+    },
+    {
+      "id": "mobile133",
+      "type": "required",
+      "link": "mobile",
+      "cross": "1.133.0",
+      "title": [
+        "Update the mobile clients",
+        "更新手机端应用"
+      ],
+      "detail": [
+        "The v1.133 server changes mobile compatibility. Check the mobile release for the destination server before switching.",
+        "v1.133 调整了手机端兼容性。切换服务器前，请核对目标版本对应的手机客户端。"
+      ]
+    },
+    {
+      "id": "media-path",
+      "type": "optional",
+      "link": "media",
+      "cross": "1.137.0",
+      "title": [
+        "Keep the existing media mount",
+        "保留原有媒体挂载路径"
+      ],
+      "detail": [
+        "The v1.137 template uses /data. Existing installations can keep /usr/src/app/upload. Changing the path is optional.",
+        "v1.137 模板改用 /data。旧部署可以继续用 /usr/src/app/upload，无需为了匹配模板而迁移。"
+      ]
+    },
+    {
+      "id": "vector",
+      "type": "required",
+      "link": "v3",
+      "cross": "3.0.0",
+      "title": [
+        "Confirm the database extension before v3",
+        "升级到 v3 前核对数据库扩展"
+      ],
+      "detail": [
+        "v3 removes pgvecto.rs. Check the running database and migrate legacy installations to a supported extension such as VectorChord first.",
+        "v3 移除了 pgvecto.rs。检查实际数据库，如仍使用旧扩展，请先迁移至 VectorChord 等受支持的扩展。"
+      ]
+    },
+    {
+      "id": "legacy-vector",
+      "type": "blocker",
+      "link": "v3",
+      "atLeast": "3.0.0",
+      "flag": "legacyVector",
+      "title": [
+        "Replace the legacy pgvecto.rs setting",
+        "处理已停用的 pgvecto.rs 配置"
+      ],
+      "detail": [
+        "The selected configuration still references pgvecto.rs. Complete the database migration before changing the setting and starting v3 or later.",
+        "选中的配置仍引用 pgvecto.rs。请先完成数据库迁移，再调整配置并启动 v3 或更新版本。"
+      ]
+    },
+    {
+      "id": "old-clip",
+      "type": "required",
+      "link": "v3",
+      "atLeast": "3.0.0",
+      "flag": "clip",
+      "title": [
+        "Replace the removed CLIP preload key",
+        "替换旧版 CLIP 预加载变量"
+      ],
+      "detail": [
+        "Use the separate MACHINE_LEARNING_PRELOAD__CLIP__TEXTUAL and MACHINE_LEARNING_PRELOAD__CLIP__VISUAL variables.",
+        "请分别使用 MACHINE_LEARNING_PRELOAD__CLIP__TEXTUAL 和 MACHINE_LEARNING_PRELOAD__CLIP__VISUAL。"
+      ]
+    },
+    {
+      "id": "old-ml",
+      "type": "required",
+      "link": "v3",
+      "atLeast": "3.0.0",
+      "flag": "oldML",
+      "title": [
+        "Replace retired machine learning options",
+        "替换已移除的机器学习设置"
+      ],
+      "detail": [
+        "Check the timeout in the admin UI and split the old facial recognition preload option into detection and recognition.",
+        "在管理界面检查超时设置，把旧的人脸预加载配置拆分为检测和识别两项。"
+      ]
+    },
+    {
+      "id": "host3",
+      "type": "review",
+      "link": "v3",
+      "cross": "3.0.0",
+      "title": [
+        "Review machine learning and integrations",
+        "检查机器学习服务和外部集成"
+      ],
+      "detail": [
+        "On x86, the machine learning service requires x86-64-v2. Review removed environment variables, OAuth validation and API changes.",
+        "x86 平台的机器学习服务需要 x86-64-v2。请核对已移除的环境变量、OAuth 校验和 API 变更。"
+      ]
+    },
+    {
+      "id": "mobile4",
+      "type": "required",
+      "link": "v4",
+      "cross": "4.0.0",
+      "title": [
+        "Check app versions before switching to v4",
+        "切换到 v4 前核对手机端版本"
+      ],
+      "detail": [
+        "A v4 server no longer supports v2 clients. Match clients to each server stage. The v4 app supports v3 and v4 servers.",
+        "v4 服务器不再支持 v2 客户端。每个阶段都要匹配两端版本，v4 客户端仅支持 v3 和 v4 服务器。"
+      ]
+    },
+    {
+      "id": "custom4",
+      "type": "review",
+      "link": "v4",
+      "cross": "4.0.0",
+      "title": [
+        "Review custom maps, embedding and config",
+        "检查自定义地图、嵌入和配置"
+      ],
+      "detail": [
+        "v4 changes default headers and configuration precedence. Test integrations and check any stored overrides.",
+        "v4 更改了默认响应头与配置优先级。请测试外部集成，并复查数据库中保存的覆盖配置。"
+      ]
+    },
+    {
+      "id": "pg4",
+      "type": "optional",
+      "link": "v4",
+      "cross": "4.0.0",
+      "title": [
+        "Plan PostgreSQL 19 separately",
+        "可另行安排 PostgreSQL 19 升级"
+      ],
+      "detail": [
+        "PostgreSQL 19 is optional for v4. Follow the dedicated database instructions if upgrading it.",
+        "v4 暂未强制升级到 PostgreSQL 19。若要迁移数据库，请按单独的升级说明操作。"
+      ]
+    },
+    {
+      "id": "notes",
+      "type": "review",
+      "link": "guide",
+      "title": [
+        "Review intervening release notes",
+        "查阅途经版本的变更说明"
+      ],
+      "detail": [
+        "Check deployment-specific changes at every step. Verify the server starts and opens your library after each upgrade. Downgrades are unsupported.",
+        "核对每步与当前部署相关的变更。每次升级后，检查服务能正常启动并打开媒体库。官方不支持降级。"
+      ]
+    }
+  ]
+}

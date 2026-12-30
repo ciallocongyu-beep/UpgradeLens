@@ -1,0 +1,5 @@
+services:
+  database:
+    image: postgres:16
+    volumes:
+      - ./local-data:/var/lib/postgresql/data

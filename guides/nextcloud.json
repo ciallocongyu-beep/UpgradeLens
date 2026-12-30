@@ -1,0 +1,162 @@
+{
+  "id": "nextcloud",
+  "name": "Nextcloud",
+  "reviewed": "2026-12-30",
+  "series": {
+    "29": 0,
+    "30": 0,
+    "31": 0,
+    "32": 0,
+    "33": 0,
+    "34": 0,
+    "35": 0
+  },
+  "versions": [
+    "29.0.0",
+    "29.0.16",
+    "30.0.17",
+    "31.0.14",
+    "32.0.15",
+    "33.0.12",
+    "34.0.7",
+    "35.0.4"
+  ],
+  "sample": [
+    "31.0.14",
+    "35.0.4"
+  ],
+  "links": {
+    "guide": "https://docs.nextcloud.com/server/stable/admin_manual/maintenance/upgrade.html",
+    "releases": "https://github.com/nextcloud/server/wiki/Maintenance-and-Release-Schedule",
+    "backup": "https://docs.nextcloud.com/server/stable/admin_manual/maintenance/backup.html",
+    "n33": "https://docs.nextcloud.com/server/stable/admin_manual/release_notes/upgrade_to_33.html",
+    "n35": "https://docs.nextcloud.com/server/stable/admin_manual/release_notes/upgrade_to_35.html",
+    "req": "https://docs.nextcloud.com/server/stable/admin_manual/installation/system_requirements.html"
+  },
+  "stops": [
+    {
+      "version": "29.0.16",
+      "link": "releases"
+    },
+    {
+      "version": "30.0.17",
+      "link": "releases"
+    },
+    {
+      "version": "31.0.14",
+      "link": "releases"
+    },
+    {
+      "version": "32.0.15",
+      "link": "releases"
+    },
+    {
+      "version": "33.0.12",
+      "link": "releases"
+    },
+    {
+      "version": "34.0.7",
+      "link": "releases"
+    },
+    {
+      "version": "35.0.4",
+      "link": "releases"
+    }
+  ],
+  "rules": [
+    {
+      "id": "backup",
+      "type": "required",
+      "link": "backup",
+      "title": [
+        "Make a fresh backup before each upgrade",
+        "每次升级前重新备份"
+      ],
+      "detail": [
+        "Include the database, configuration, data, custom apps and themes. Verify recovery before maintenance.",
+        "包含数据库、配置、数据、自定义应用和主题。维护前验证能否恢复。"
+      ]
+    },
+    {
+      "id": "apps",
+      "type": "required",
+      "link": "guide",
+      "title": [
+        "Check and disable third-party apps",
+        "检查并停用第三方应用"
+      ],
+      "detail": [
+        "For a manual server upgrade, disable third-party apps first. Re-enable only compatible releases after the upgrade. Follow your distributor for managed packages.",
+        "手动升级服务器前先停用第三方应用，升级后仅重新启用兼容的版本。托管安装包请核对发行方说明。"
+      ]
+    },
+    {
+      "id": "patches",
+      "type": "required",
+      "link": "guide",
+      "title": [
+        "Install the last point release of each major",
+        "依次安装每个大版本的最新补丁"
+      ],
+      "detail": [
+        "Patch the current major first. Advance one major at a time and check upstream for newer point releases.",
+        "先将当前大版本升到最新补丁，再逐个大版本升级。执行前核对上游有无更新的补丁。"
+      ]
+    },
+    {
+      "id": "php33",
+      "type": "required",
+      "link": "n33",
+      "cross": "33.0.0",
+      "title": [
+        "Check the runtime before Nextcloud 33",
+        "进入 Nextcloud 33 前检查运行环境"
+      ],
+      "detail": [
+        "PHP 8.1 and PostgreSQL 13 lose support. Verify each intermediate release has compatible dependencies.",
+        "PHP 8.1 和 PostgreSQL 13 不再受支持。请确保各中间版本的依赖都兼容。"
+      ]
+    },
+    {
+      "id": "php35",
+      "type": "required",
+      "link": "n35",
+      "cross": "35.0.0",
+      "title": [
+        "Prepare the runtime for Nextcloud 35",
+        "准备 Nextcloud 35 所需的运行环境"
+      ],
+      "detail": [
+        "PHP 8.2, MariaDB 10.6 and MySQL 8.0 are no longer supported in 35. Check the database and runtime before this step.",
+        "35 不再支持 PHP 8.2、MariaDB 10.6 和 MySQL 8.0。进入此版本前请先核对数据库和运行环境。"
+      ]
+    },
+    {
+      "id": "jobs",
+      "type": "required",
+      "link": "guide",
+      "title": [
+        "Finish maintenance jobs between majors",
+        "每次跨大版本后完成后台任务"
+      ],
+      "detail": [
+        "Run cron.php two or three times and check that migrations have finished before the next major upgrade.",
+        "运行两到三次 cron.php，确认迁移结束后再进入下一个大版本。"
+      ]
+    },
+    {
+      "id": "eol",
+      "type": "review",
+      "link": "releases",
+      "before": "33.0.0",
+      "title": [
+        "Review the support window",
+        "检查维护周期"
+      ],
+      "detail": [
+        "Releases through 32 are past their maintenance window. Review the current release schedule when choosing a destination.",
+        "32 及更早版本已经结束维护。选择目标版本时请核对最新维护计划。"
+      ]
+    }
+  ]
+}

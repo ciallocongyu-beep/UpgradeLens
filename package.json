@@ -1,0 +1,50 @@
+{
+  "name": "upgradelens",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Offline, source-linked upgrade paths and Compose checks for self-hosted applications",
+  "license": "MIT",
+  "repository": "github:ciallocongyu-beep/UpgradeLens",
+  "homepage": "https://github.com/ciallocongyu-beep/UpgradeLens",
+  "bugs": "https://github.com/ciallocongyu-beep/UpgradeLens/issues",
+  "bin": {
+    "upgradelens": "./dist/cli.cjs"
+  },
+  "exports": "./dist/index.mjs",
+  "files": [
+    "dist/cli.cjs",
+    "dist/index.mjs",
+    "docs/sources",
+    "guides",
+    "THIRD_PARTY.md"
+  ],
+  "keywords": [
+    "self-hosted",
+    "migration",
+    "compose",
+    "immich",
+    "nextcloud",
+    "gitlab"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs && node --test test/*.test.mjs",
+    "start": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "fflate": "0.8.2",
+    "prettier": "3.6.2",
+    "yaml": "2.9.1"
+  },
+  "packageManager": "pnpm@10.6.2",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

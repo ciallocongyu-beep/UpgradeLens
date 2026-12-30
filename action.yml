@@ -1,0 +1,31 @@
+name: UpgradeLens planner
+description: Print a source-linked upgrade checklist in the job summary
+branding:
+  icon: git-merge
+  color: blue
+inputs:
+  project:
+    description: immich, gitlab or nextcloud
+    required: true
+  from:
+    description: Current stable version
+    required: true
+  to:
+    description: Destination stable version
+    required: true
+  lang:
+    description: en or zh
+    default: en
+  strict:
+    description: Fail the step on a known blocker
+    default: 'false'
+outputs:
+  stops:
+    description: Count of intermediate stops
+  path:
+    description: Comma-separated version numbers including both endpoints
+  blocked:
+    description: Whether a known blocker was found
+runs:
+  using: node24
+  main: dist/action.cjs

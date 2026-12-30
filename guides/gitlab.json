@@ -1,0 +1,174 @@
+{
+  "id": "gitlab",
+  "name": "GitLab",
+  "reviewed": "2026-12-30",
+  "series": {
+    "17": 11,
+    "18": 11,
+    "19": 7
+  },
+  "versions": [
+    "17.5.0",
+    "17.5.5",
+    "17.8.7",
+    "17.11.7",
+    "18.0.0",
+    "18.2.8",
+    "18.5.7",
+    "18.8.11",
+    "18.11.15",
+    "19.0.0",
+    "19.2.11",
+    "19.5.11",
+    "19.6.4",
+    "19.7.0"
+  ],
+  "sample": [
+    "17.11.7",
+    "18.8.11"
+  ],
+  "links": {
+    "guide": "https://docs.gitlab.com/update/upgrade_paths/",
+    "releases": "https://docs.gitlab.com/releases/patches/",
+    "backup": "https://docs.gitlab.com/update/plan_your_upgrade/",
+    "migrate": "https://docs.gitlab.com/update/background_migrations/",
+    "notes": "https://docs.gitlab.com/update/versions/",
+    "postgres": "https://docs.gitlab.com/install/requirements/#postgresql",
+    "ubuntu": "https://docs.gitlab.com/update/versions/gitlab_19_changes/",
+    "maintenance": "https://docs.gitlab.com/policy/maintenance/"
+  },
+  "stops": [
+    {
+      "version": "17.5.5",
+      "link": "guide"
+    },
+    {
+      "version": "17.8.7",
+      "link": "guide"
+    },
+    {
+      "version": "17.11.7",
+      "link": "guide"
+    },
+    {
+      "version": "18.2.8",
+      "link": "guide"
+    },
+    {
+      "version": "18.5.7",
+      "link": "guide"
+    },
+    {
+      "version": "18.8.11",
+      "link": "guide"
+    },
+    {
+      "version": "18.11.15",
+      "link": "guide"
+    },
+    {
+      "version": "19.2.11",
+      "link": "guide"
+    },
+    {
+      "version": "19.5.11",
+      "link": "guide"
+    }
+  ],
+  "rules": [
+    {
+      "id": "backup",
+      "type": "required",
+      "link": "backup",
+      "title": [
+        "Back up GitLab and its secrets",
+        "备份 GitLab 实例和密钥"
+      ],
+      "detail": [
+        "Back up application data, configuration and secrets separately. Test recovery and check instance health before starting.",
+        "分别备份应用数据、配置和密钥。验证恢复流程并先检查实例健康状态。"
+      ]
+    },
+    {
+      "id": "review",
+      "type": "review",
+      "link": "notes",
+      "title": [
+        "Read the notes for each minor release",
+        "逐个核对次版本升级说明"
+      ],
+      "detail": [
+        "This path is for GitLab Self-Managed. Check installation-specific requirements, including any external Gitaly nodes and chart versions.",
+        "该路径适用于 GitLab 自托管版。请检查具体部署的要求，包括外部 Gitaly 节点和 Helm Chart 版本。"
+      ]
+    },
+    {
+      "id": "pg18",
+      "type": "required",
+      "link": "postgres",
+      "cross": "18.0.0",
+      "title": [
+        "Check PostgreSQL before GitLab 18",
+        "进入 GitLab 18 前核对 PostgreSQL"
+      ],
+      "detail": [
+        "GitLab 18 supports PostgreSQL 16.5 through 17.x. Plan the database transition while both releases support your database.",
+        "GitLab 18 支持 PostgreSQL 16.5 至 17.x。请在前后两个版本支持的范围内安排数据库切换。"
+      ]
+    },
+    {
+      "id": "pg19",
+      "type": "required",
+      "link": "postgres",
+      "cross": "19.0.0",
+      "title": [
+        "Check PostgreSQL before GitLab 19",
+        "进入 GitLab 19 前核对 PostgreSQL"
+      ],
+      "detail": [
+        "GitLab 19 supports PostgreSQL 17.x and 18.x. Confirm compatibility before crossing this boundary.",
+        "GitLab 19 支持 PostgreSQL 17.x 与 18.x。跨版本前请先确认数据库兼容性。"
+      ]
+    },
+    {
+      "id": "ubuntu",
+      "type": "review",
+      "link": "ubuntu",
+      "cross": "19.0.0",
+      "title": [
+        "Check the host OS for Linux packages",
+        "核对 Linux 安装包的宿主系统"
+      ],
+      "detail": [
+        "GitLab 19 discontinues Linux packages for Ubuntu 20.04. Migrate affected hosts first.",
+        "GitLab 19 停止提供 Ubuntu 20.04 安装包。如受影响，请先迁移宿主系统。"
+      ]
+    },
+    {
+      "id": "stops",
+      "type": "required",
+      "link": "guide",
+      "title": [
+        "Confirm the latest patch at every stop",
+        "核对每个中转版本的最新补丁"
+      ],
+      "detail": [
+        "Check the package repository before installing. Choose the newest available patch in every listed minor, including the destination.",
+        "安装前核对软件包仓库。每个列出的次版本都应使用最新可用补丁，包括目标版本。"
+      ]
+    },
+    {
+      "id": "jobs",
+      "type": "required",
+      "link": "migrate",
+      "title": [
+        "Wait for background migrations at each step",
+        "每一步都要等待后台迁移结束"
+      ],
+      "detail": [
+        "Verify that all batched background migrations have finished before moving to the next release. Check application health again.",
+        "进入下一版本前，确认所有分批后台迁移均已完成，再检查一次应用健康状态。"
+      ]
+    }
+  ]
+}

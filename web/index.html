@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7fb">
+<meta property="og:title" content="UpgradeLens · Plan your next upgrade">
+<meta property="og:description" content="Find required migration stops for Immich, GitLab and Nextcloud. Check local Compose files and export a source-linked plan.">
+<meta property="og:image" content="https://raw.githubusercontent.com/ciallocongyu-beep/UpgradeLens/main/docs/planner.jpg">
+<meta name="description" content="Plan Immich, GitLab and Nextcloud upgrades with source-linked stops, private configuration checks and an exportable checklist. Works offline.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232859ef'/%3E%3Cpath d='M7 15 16 6l9 9M7 24l9-9 9 9' stroke='white' fill='none' stroke-width='3.5'/%3E%3C/svg%3E">
+<title>UpgradeLens · Upgrade planner</title>
+<!--css-->
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <div class="brand"><svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#2d5cf2"/><path d="M8.6 17.2 18 8.1l9.4 9.1M8.6 26.5 18 17.4l9.4 9.1" stroke="white" fill="none" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/></svg> UpgradeLens</div>
+    <div class="toptools">
+      <a class="text github" href="https://github.com/ciallocongyu-beep/UpgradeLens" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21v-3c-4 .9-4-2-6-2.4M16 21v-3a4 4 0 0 0-1-3c3.3-.4 6.3-1.5 6.3-6a5 5 0 0 0-1.4-3.5c.3-1.2.3-2.4-.1-3.5-1.4 0-2.8.5-4 1.4a14 14 0 0 0-7.6 0C7 2.5 5.6 2 4.2 2a6.3 6.3 0 0 0-.1 3.5A5 5 0 0 0 2.7 9c0 4.5 3 5.6 6.3 6a4 4 0 0 0-1 3"/></svg>GitHub</a>
+      <button id="guide" class="text"></button><span class="divider"></span>
+      <button id="language" class="text"></button>
+      <button id="theme" class="square"></button>
+    </div>
+  </nav>
+</header>
+<main class="wrap ts-inline">
+  <div class="intro">
+    <h1 class="ts-title"></h1>
+    <div class="tools">
+      <button id="share" class="btn"></button>
+      <div class="export-box">
+        <button id="export" class="btn primary" aria-expanded="false" aria-controls="menu"></button>
+        <div id="menu" class="menu" hidden>
+          <button id="save-md"></button><button id="save-json"></button><button id="print"></button>
+          <button id="offline" hidden></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <section class="panel hero">
+    <form id="picker" autocomplete="off">
+      <div class="field project-field"><label for="project"></label>
+        <div class="field-control"><span id="project-symbol"></span><select id="project"></select><span class="down"></span></div>
+      </div>
+      <div class="field from"><label for="from"></label>
+        <div class="field-control version">
+          <input id="from" spellcheck="false" maxlength="20" role="combobox" aria-expanded="false" aria-controls="from-list" aria-autocomplete="list">
+          <button type="button" tabindex="-1" class="pick"></button>
+          <div class="menu choices" id="from-list" role="listbox" hidden></div>
+        </div>
+      </div>
+      <span id="direction"></span>
+      <div class="field to"><label for="to"></label>
+        <div class="field-control version">
+          <input id="to" spellcheck="false" maxlength="20" role="combobox" aria-expanded="false" aria-controls="to-list" aria-autocomplete="list">
+          <button type="button" tabindex="-1" class="pick"></button>
+          <div class="menu choices" id="to-list" role="listbox" hidden></div>
+        </div>
+      </div>
+    </form>
+    <div role="alert" id="error" hidden></div>
+    <div id="path">
+      <div id="waves" aria-hidden="true"></div>
+      <div class="path-head"><h2 id="path-title"></h2><span id="status"></span></div>
+      <ol id="route"></ol>
+      <div id="route-note"></div>
+    </div>
+  </section>
+  <div class="workspace" id="workspace">
+    <section class="panel checklist">
+      <div class="check-head">
+        <div class="line"><h2 id="check-title"></h2><span id="completed" aria-live="polite"></span></div>
+        <progress value="0" max="1"></progress>
+        <div class="filters"><div id="filters"></div><button id="reset" class="text"></button></div>
+      </div>
+      <div id="checks"></div>
+    </section>
+    <aside>
+      <section class="panel config">
+        <h2 id="config-title"></h2>
+        <p id="config-text"></p>
+        <button id="open-config"></button>
+        <div class="private" id="privacy"></div>
+      </section>
+      <section class="panel references">
+        <h2 id="source-title"></h2>
+        <div id="sources"></div>
+        <span id="reviewed"></span>
+      </section>
+    </aside>
+  </div>
+  <p id="disclaimer"></p>
+</main>
+<footer class="wrap"><span>UpgradeLens <span>v0.1.0</span></span><button id="get-source" class="text"></button><button id="license" class="text">MIT License</button></footer>
+<dialog id="modal" aria-labelledby="dialog-title">
+  <div class="line"><h2 id="dialog-title"></h2><button id="close" class="square"></button></div>
+  <div id="dialog-body"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>Enable JavaScript to calculate a local upgrade plan. No data is sent.</noscript>
+<!--licenses-->
+<script id="source-data" type="application/octet-stream"><!--bundle--></script>
+<!--app-->
+</body>
+</html>
